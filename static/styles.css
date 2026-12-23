@@ -1,0 +1,5 @@
+﻿/* Styles minimaux pour les templates InternMatch */
+.match-badge {
+  display: inline-block;
+  font-weight: 600;
+}
