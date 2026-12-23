@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PFE-MATCH{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <style>
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:1rem}
+    .cards article{margin:0;display:flex;flex-direction:column;justify-content:space-between}
+    .bar{background:var(--pico-muted-border-color);border-radius:.5rem;height:.7rem;overflow:hidden}
+    .bar>span{display:block;height:100%;background:#2e9e5b}
+    .bar.mid>span{background:#e0a100}.bar.low>span{background:#d9534f}
+    .badge{display:inline-block;padding:.05rem .55rem;border-radius:1rem;font-size:.75rem;font-weight:600;white-space:nowrap}
+    .b-ok{background:#d6f2e0;color:#14683a}.b-link{background:#dbe9ff;color:#1d4f9c}
+    .b-decl{background:#eceff3;color:#4a5563}.b-warn{background:#fff0c9;color:#7a5800}.b-bad{background:#fbdada;color:#8f1f1f}
+    .muted{color:var(--pico-muted-color)}.empty{text-align:center;padding:2rem;border:1px dashed var(--pico-muted-border-color);border-radius:.5rem}
+    .flash{padding:.6rem 1rem;border-radius:.5rem;margin-bottom:1rem}.flash.ok{background:#d6f2e0}.flash.err{background:#fbdada}
+    .skills li{list-style:none}.skills{padding:0}.ok-t{color:#14683a}.ko-t{color:#8f1f1f}
+    nav a[aria-current="page"]{font-weight:700;text-decoration:underline}
+    .row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+    td form,td button{margin:0}
+  </style>
+</head>
+<body>
+{% set path = request.url.path %}
+<header class="container">
+  <nav>
+    <ul><li><strong><a href="/offres" class="contrast">PFE-MATCH</a></strong></li></ul>
+    <ul>
+      <li><a href="/offres" {% if path.startswith('/offres') %}aria-current="page"{% endif %}>Offres</a></li>
+      {% if user and user.role == 'student' %}
+      <li><a href="/student/recommendations" {% if path.startswith('/student/rec') %}aria-current="page"{% endif %}>Recommandations</a></li>
+      <li><a href="/student/applications" {% if path.startswith('/student/app') %}aria-current="page"{% endif %}>Candidatures</a></li>
+      <li><a href="/student/profile" {% if path.startswith('/student/profile') %}aria-current="page"{% endif %}>Mon profil</a></li>
+      {% elif user and user.role == 'company' %}
+      <li><a href="/company/offers" {% if path.startswith('/company') %}aria-current="page"{% endif %}>Mes offres</a></li>
+      {% endif %}
+      {% if user %}
+      <li class="muted">{{ user.full_name or user.email }} <span class="badge b-decl">{{ user.role }}</span></li>
+      <li><form method="post" action="/logout" style="margin:0"><button class="secondary outline">Déconnexion</button></form></li>
+      {% else %}<li><a href="/login" role="button">Connexion</a></li>{% endif %}
+    </ul>
+  </nav>
+</header>
+<main class="container">
+  {% if msg %}<div class="flash ok" role="status">{{ msg }}</div>{% endif %}
+  {% if err %}<div class="flash err" role="alert">{{ err }}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="container"><small class="muted">PFE-MATCH · le score classe les profils, il n'élimine personne.</small></footer>
+</body>
+</html>

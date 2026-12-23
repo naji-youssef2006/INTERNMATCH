@@ -1,0 +1,18 @@
+﻿{% extends "base.html" %}
+{% from 'macros.html' import empty %}
+{% block content %}
+<h1>Offres PFE</h1>
+<form method="get" action="/offres" role="search"><input type="search" name="q" value="{{ q }}" placeholder="Rechercher un titre ou une ville"></form>
+{% if error %}<div class="flash err" role="alert">{{ error }}</div>{% endif %}
+{% if offers %}
+<div class="cards">
+  {% for o in offers %}
+  <article>
+    <header><strong>{{ o.title }}</strong></header>
+    <p class="muted">{{ o.city or "Ville non précisée" }}{% if o.duration_months %} · {{ o.duration_months }} mois{% endif %}</p>
+    <footer><a role="button" class="outline" href="/offres/{{ o.id }}">Voir l'offre</a></footer>
+  </article>
+  {% endfor %}
+</div>
+{% elif not error %}{{ empty("Aucune offre publiée pour le moment." if not q else "Aucune offre ne correspond à votre recherche.") }}{% endif %}
+{% endblock %}

@@ -1,0 +1,311 @@
+﻿nom,secteur,type
+Attijariwafa Bank,Banques et finance,Privé
+Banque Populaire (BCP),Banques et finance,Public / semi-public
+Bank of Africa (BMCE),Banques et finance,Privé
+CIH Bank,Banques et finance,Privé
+Crédit du Maroc,Banques et finance,Privé
+Société Générale Maroc,Banques et finance,Multinationale
+BMCI,Banques et finance,Multinationale
+CFG Bank,Banques et finance,Privé
+Crédit Agricole du Maroc,Banques et finance,Privé
+Al Barid Bank,Banques et finance,Public / semi-public
+Umnia Bank,Banques et finance,Privé
+Bank Assafa,Banques et finance,Privé
+Arreda,Banques et finance,Privé
+Dar Al Amane,Banques et finance,Privé
+Citibank Maghreb,Banques et finance,Multinationale
+Bank Al-Maghrib,Banques et finance,Public / semi-public
+CDG (Caisse de Dépôt et de Gestion),Banques et finance,Public / semi-public
+CDG Capital,Banques et finance,Public / semi-public
+Wafa Gestion,Banques et finance,Privé
+Attijari Intermédiation,Banques et finance,Privé
+BMCE Capital,Banques et finance,Privé
+CMR,Banques et finance,Public / semi-public
+Wafasalaf,Banques et finance,Privé
+Salafin,Banques et finance,Privé
+Sofac,Banques et finance,Privé
+Eqdom,Banques et finance,Privé
+Maghrebail,Banques et finance,Privé
+Wafabail,Banques et finance,Privé
+Wafacash,Banques et finance,Privé
+Cash Plus,Banques et finance,Privé
+Damane Cash,Banques et finance,Privé
+Payzone,Banques et finance,Privé
+CMI (Centre Monétique Interbancaire),Banques et finance,Privé
+HPS,Banques et finance,Privé
+S2M,Banques et finance,Privé
+Naps,Banques et finance,Privé
+Casablanca Finance City (CFC),Banques et finance,Public / semi-public
+Bourse de Casablanca,Banques et finance,Public / semi-public
+Maroclear,Banques et finance,Public / semi-public
+AMMC,Banques et finance,Public / semi-public
+Chaabi Lil Iskane,Banques et finance,Privé
+Wafa Assurance,Assurances,Privé
+RMA,Assurances,Privé
+Sanlam Maroc,Assurances,Multinationale
+Saham Assurance,Assurances,Privé
+AXA Assurance Maroc,Assurances,Multinationale
+AtlantaSanad,Assurances,Privé
+MAMDA,Assurances,Public / semi-public
+MCMA,Assurances,Public / semi-public
+Allianz Maroc,Assurances,Multinationale
+Zurich Maroc,Assurances,Multinationale
+La Marocaine Vie,Assurances,Privé
+Mutuelle Taamine Chaabi,Assurances,Privé
+Coface Maroc,Assurances,Multinationale
+Euler Hermes Acmar,Assurances,Multinationale
+SCR (Société Centrale de Réassurance),Assurances,Public / semi-public
+CNIA Saada,Assurances,Privé
+MATU,Assurances,Privé
+Maroc Telecom (IAM),Télécoms et IT,Privé
+Orange Maroc,Télécoms et IT,Multinationale
+inwi,Télécoms et IT,Privé
+Orange Business,Télécoms et IT,Multinationale
+Involys,Télécoms et IT,Privé
+Dataprotect,Télécoms et IT,Privé
+Capgemini Maroc,Télécoms et IT,Multinationale
+Atos Maroc,Télécoms et IT,Multinationale
+Sopra Steria Maroc,Télécoms et IT,Multinationale
+Accenture Maroc,Télécoms et IT,Multinationale
+Inetum Maroc,Télécoms et IT,Multinationale
+CGI Maroc,Télécoms et IT,Multinationale
+SQLI Maroc,Télécoms et IT,Multinationale
+IBM Maroc,Télécoms et IT,Multinationale
+Microsoft Maroc,Télécoms et IT,Multinationale
+Oracle Maroc,Télécoms et IT,Multinationale
+SAP Maroc,Télécoms et IT,Multinationale
+Cisco Maroc,Télécoms et IT,Multinationale
+Huawei Maroc,Télécoms et IT,Multinationale
+Dell Maroc,Télécoms et IT,Multinationale
+HP Maroc,Télécoms et IT,Multinationale
+OVHcloud Maroc,Télécoms et IT,Multinationale
+Data4 Maroc,Télécoms et IT,Multinationale
+N+ONE Datacenters,Télécoms et IT,Privé
+Maroc Datacenter,Télécoms et IT,Privé
+M2T,Télécoms et IT,Privé
+Nextronic,Télécoms et IT,Privé
+Teleperformance Maroc,Centres d'appels et outsourcing,Multinationale
+Concentrix (ex-Webhelp),Centres d'appels et outsourcing,Multinationale
+Majorel,Centres d'appels et outsourcing,Multinationale
+Atento Maroc,Centres d'appels et outsourcing,Multinationale
+Foundever (ex-Sitel),Centres d'appels et outsourcing,Multinationale
+Intelcia,Centres d'appels et outsourcing,Privé
+Outsourcia,Centres d'appels et outsourcing,Privé
+Armatis,Centres d'appels et outsourcing,Multinationale
+Konecta,Centres d'appels et outsourcing,Multinationale
+Transcom,Centres d'appels et outsourcing,Multinationale
+Sykes,Centres d'appels et outsourcing,Multinationale
+Comdata Maroc,Centres d'appels et outsourcing,Multinationale
+Sofrecom Maroc,Centres d'appels et outsourcing,Multinationale
+Ocean Telecom,Centres d'appels et outsourcing,Privé
+Phone Group,Centres d'appels et outsourcing,Privé
+OCP Group,"Énergie, mines, eau",Public / semi-public
+Managem,"Énergie, mines, eau",Privé
+CMT,"Énergie, mines, eau",Privé
+SMI,"Énergie, mines, eau",Privé
+Reminex,"Énergie, mines, eau",Privé
+Samine,"Énergie, mines, eau",Privé
+Akwa Group,"Énergie, mines, eau",Privé
+Afriquia,"Énergie, mines, eau",Privé
+Afriquia Gaz,"Énergie, mines, eau",Privé
+TotalEnergies Maroc,"Énergie, mines, eau",Multinationale
+Vivo Energy Maroc (Shell),"Énergie, mines, eau",Multinationale
+Petrom,"Énergie, mines, eau",Privé
+Winxo,"Énergie, mines, eau",Privé
+Ziz,"Énergie, mines, eau",Privé
+Samir,"Énergie, mines, eau",Privé
+ONEE,"Énergie, mines, eau",Public / semi-public
+Masen,"Énergie, mines, eau",Public / semi-public
+Nareva,"Énergie, mines, eau",Privé
+Taqa Morocco,"Énergie, mines, eau",Privé
+Jorf Lasfar Energy,"Énergie, mines, eau",Privé
+ACWA Power Maroc,"Énergie, mines, eau",Multinationale
+Enel Green Power Maroc,"Énergie, mines, eau",Multinationale
+Lydec,"Énergie, mines, eau",Multinationale
+Redal,"Énergie, mines, eau",Multinationale
+Amendis,"Énergie, mines, eau",Multinationale
+Radeema,"Énergie, mines, eau",Public / semi-public
+Sonasid,"Énergie, mines, eau",Privé
+Maghreb Steel,"Énergie, mines, eau",Privé
+Maghreb Oxygène,"Énergie, mines, eau",Privé
+Addoha (Douja Promotion),"BTP, ciment, immobilier",Privé
+Alliances Développement Immobilier,"BTP, ciment, immobilier",Privé
+Résidences Dar Saada,"BTP, ciment, immobilier",Privé
+CGI Immobilier,"BTP, ciment, immobilier",Public / semi-public
+Aradei Capital,"BTP, ciment, immobilier",Privé
+Immorente,"BTP, ciment, immobilier",Privé
+Palmeraie Développement,"BTP, ciment, immobilier",Privé
+Jet Contractors,"BTP, ciment, immobilier",Privé
+SGTM,"BTP, ciment, immobilier",Privé
+TGCC,"BTP, ciment, immobilier",Privé
+Somagec,"BTP, ciment, immobilier",Privé
+Novec,"BTP, ciment, immobilier",Privé
+Ingema,"BTP, ciment, immobilier",Privé
+Ciments du Maroc,"BTP, ciment, immobilier",Multinationale
+Holcim Maroc (ex-Lafarge),"BTP, ciment, immobilier",Multinationale
+Asment Temara,"BTP, ciment, immobilier",Privé
+Colorado,"BTP, ciment, immobilier",Privé
+Eiffage Maroc,"BTP, ciment, immobilier",Multinationale
+Bouygues Maroc,"BTP, ciment, immobilier",Multinationale
+Vinci Maroc,"BTP, ciment, immobilier",Multinationale
+Madaef,"BTP, ciment, immobilier",Public / semi-public
+Al Omrane,"BTP, ciment, immobilier",Public / semi-public
+Marjane,Distribution et commerce,Privé
+Label'Vie (Carrefour Maroc),Distribution et commerce,Privé
+Acima,Distribution et commerce,Privé
+Aswak Assalam,Distribution et commerce,Privé
+BIM,Distribution et commerce,Multinationale
+Atacadão,Distribution et commerce,Multinationale
+Kitea,Distribution et commerce,Privé
+IKEA Maroc,Distribution et commerce,Multinationale
+Decathlon Maroc,Distribution et commerce,Multinationale
+Zara Maroc (Inditex),Distribution et commerce,Multinationale
+LC Waikiki,Distribution et commerce,Multinationale
+Electroplanet,Distribution et commerce,Privé
+Bricoma,Distribution et commerce,Privé
+Mr.Bricolage,Distribution et commerce,Multinationale
+Brico Dépôt,Distribution et commerce,Multinationale
+Sephora Maroc,Distribution et commerce,Multinationale
+Uniprix,Distribution et commerce,Privé
+Hanouty,Distribution et commerce,Privé
+Cosumar,Agroalimentaire et boissons,Privé
+Lesieur Cristal,Agroalimentaire et boissons,Privé
+Centrale Danone,Agroalimentaire et boissons,Multinationale
+Centrale Laitière,Agroalimentaire et boissons,Multinationale
+Jaouda,Agroalimentaire et boissons,Privé
+Copag,Agroalimentaire et boissons,Privé
+Bimo,Agroalimentaire et boissons,Privé
+Dari Couspate,Agroalimentaire et boissons,Privé
+Sidi Ali,Agroalimentaire et boissons,Privé
+Oulmès,Agroalimentaire et boissons,Privé
+Coca-Cola Maroc,Agroalimentaire et boissons,Multinationale
+PepsiCo Maroc,Agroalimentaire et boissons,Multinationale
+Brasseries du Maroc (Heineken),Agroalimentaire et boissons,Multinationale
+Les Celliers de Meknès,Agroalimentaire et boissons,Privé
+Delassus,Agroalimentaire et boissons,Privé
+Zniber,Agroalimentaire et boissons,Privé
+Mutandis,Agroalimentaire et boissons,Privé
+Aïn Saïss,Agroalimentaire et boissons,Privé
+Unimer,Agroalimentaire et boissons,Privé
+Savola Maroc,Agroalimentaire et boissons,Multinationale
+Cristal Pâtes,Agroalimentaire et boissons,Privé
+Aïcha,Agroalimentaire et boissons,Privé
+Salaisons Atlas,Agroalimentaire et boissons,Privé
+Royal Air Maroc,"Transport, logistique, ports",Public / semi-public
+Air Arabia Maroc,"Transport, logistique, ports",Multinationale
+ONCF,"Transport, logistique, ports",Public / semi-public
+Alsa,"Transport, logistique, ports",Multinationale
+Supratours,"Transport, logistique, ports",Public / semi-public
+CTM,"Transport, logistique, ports",Privé
+Marsa Maroc,"Transport, logistique, ports",Privé
+Tanger Med,"Transport, logistique, ports",Public / semi-public
+Tanger Med Port Authority,"Transport, logistique, ports",Public / semi-public
+Comanav,"Transport, logistique, ports",Privé
+Comarit,"Transport, logistique, ports",Privé
+Maersk Maroc,"Transport, logistique, ports",Multinationale
+CMA CGM Maroc,"Transport, logistique, ports",Multinationale
+DHL Maroc,"Transport, logistique, ports",Multinationale
+FedEx Maroc,"Transport, logistique, ports",Multinationale
+UPS Maroc,"Transport, logistique, ports",Multinationale
+Aramex Maroc,"Transport, logistique, ports",Multinationale
+Amana,"Transport, logistique, ports",Privé
+Chronopost Maroc,"Transport, logistique, ports",Multinationale
+Bolloré Logistics Maroc,"Transport, logistique, ports",Multinationale
+Geodis Maroc,"Transport, logistique, ports",Multinationale
+Gefco Maroc,"Transport, logistique, ports",Multinationale
+Kuehne+Nagel Maroc,"Transport, logistique, ports",Multinationale
+DB Schenker Maroc,"Transport, logistique, ports",Multinationale
+Heppner Maroc,"Transport, logistique, ports",Multinationale
+Autoroutes du Maroc (ADM),"Transport, logistique, ports",Public / semi-public
+ONDA,"Transport, logistique, ports",Public / semi-public
+Casa Transports,"Transport, logistique, ports",Public / semi-public
+RATP Dev Casablanca,"Transport, logistique, ports",Multinationale
+Poste Maroc (Barid Al-Maghrib),"Transport, logistique, ports",Public / semi-public
+Renault Maroc,Automobile et aéronautique,Multinationale
+Dacia,Automobile et aéronautique,Multinationale
+Stellantis Maroc (Kénitra),Automobile et aéronautique,Multinationale
+Sopriam,Automobile et aéronautique,Privé
+Auto Hall,Automobile et aéronautique,Privé
+Auto Nejma,Automobile et aéronautique,Privé
+Valeo Maroc,Automobile et aéronautique,Multinationale
+Yazaki,Automobile et aéronautique,Multinationale
+Lear Maroc,Automobile et aéronautique,Multinationale
+Aptiv (ex-Delphi),Automobile et aéronautique,Multinationale
+Sumitomo Maroc,Automobile et aéronautique,Multinationale
+Leoni Maroc,Automobile et aéronautique,Multinationale
+Draexlmaier Maroc,Automobile et aéronautique,Multinationale
+Kromberg & Schubert,Automobile et aéronautique,Multinationale
+Safran Maroc,Automobile et aéronautique,Multinationale
+Boeing Maroc,Automobile et aéronautique,Multinationale
+Bombardier Maroc,Automobile et aéronautique,Multinationale
+Airbus Maroc,Automobile et aéronautique,Multinationale
+Alcoa Maroc,Automobile et aéronautique,Multinationale
+Hexcel Maroc,Automobile et aéronautique,Multinationale
+Ratier-Figeac Maroc,Automobile et aéronautique,Multinationale
+Aerolia Maroc,Automobile et aéronautique,Multinationale
+STMicroelectronics Maroc,Automobile et aéronautique,Multinationale
+Akdital,Santé et pharma,Privé
+Sothema,Santé et pharma,Privé
+Cooper Pharma,Santé et pharma,Privé
+Maphar,Santé et pharma,Privé
+Laprophan,Santé et pharma,Privé
+Pharma 5,Santé et pharma,Privé
+Bottu,Santé et pharma,Privé
+Galenica,Santé et pharma,Privé
+Pfizer Maroc,Santé et pharma,Multinationale
+Sanofi Maroc,Santé et pharma,Multinationale
+Novartis Maroc,Santé et pharma,Multinationale
+Roche Maroc,Santé et pharma,Multinationale
+Bayer Maroc,Santé et pharma,Multinationale
+GSK Maroc,Santé et pharma,Multinationale
+Dabadoc,Santé et pharma,Privé
+Deloitte Maroc,"Audit, conseil, comptabilité",Multinationale
+PwC Maroc,"Audit, conseil, comptabilité",Multinationale
+EY Maroc,"Audit, conseil, comptabilité",Multinationale
+KPMG Maroc,"Audit, conseil, comptabilité",Multinationale
+Mazars Maroc,"Audit, conseil, comptabilité",Multinationale
+Grant Thornton Maroc (Fidaroc),"Audit, conseil, comptabilité",Multinationale
+BDO Maroc,"Audit, conseil, comptabilité",Multinationale
+Baker Tilly Maroc,"Audit, conseil, comptabilité",Multinationale
+Crowe Maroc,"Audit, conseil, comptabilité",Multinationale
+Fiduciaire du Maroc,"Audit, conseil, comptabilité",Privé
+Roland Berger Maroc,"Audit, conseil, comptabilité",Multinationale
+McKinsey Maroc,"Audit, conseil, comptabilité",Multinationale
+BCG Maroc,"Audit, conseil, comptabilité",Multinationale
+Bain Maroc,"Audit, conseil, comptabilité",Multinationale
+Al Mada (ex-SNI),Groupes et holdings,Privé
+Holmarcom,Groupes et holdings,Privé
+Saham Group,Groupes et holdings,Privé
+Ynna Holding,Groupes et holdings,Privé
+Zalagh Holding,Groupes et holdings,Privé
+Chaabi Group,Groupes et holdings,Privé
+Palmeraie Holding,Groupes et holdings,Privé
+FinanceCom,Groupes et holdings,Privé
+Delta Holding,Groupes et holdings,Privé
+Richbond,Groupes et holdings,Privé
+Accor Maroc,"Tourisme, hôtellerie et jeux",Multinationale
+Marriott Maroc,"Tourisme, hôtellerie et jeux",Multinationale
+Hilton Maroc,"Tourisme, hôtellerie et jeux",Multinationale
+RIU,"Tourisme, hôtellerie et jeux",Multinationale
+Pullman,"Tourisme, hôtellerie et jeux",Multinationale
+Sofitel,"Tourisme, hôtellerie et jeux",Multinationale
+Barceló Maroc,"Tourisme, hôtellerie et jeux",Multinationale
+Kenzi Hotels,"Tourisme, hôtellerie et jeux",Privé
+Atlas Hotels,"Tourisme, hôtellerie et jeux",Privé
+Royal Mansour,"Tourisme, hôtellerie et jeux",Privé
+Risma,"Tourisme, hôtellerie et jeux",Public / semi-public
+SMIT,"Tourisme, hôtellerie et jeux",Public / semi-public
+MDJS (Marocaine des Jeux et des Sports),"Tourisme, hôtellerie et jeux",Privé
+La Loterie Nationale,"Tourisme, hôtellerie et jeux",Public / semi-public
+Chari,Startups et plateformes,Privé
+Yassir,Startups et plateformes,Privé
+Jumia Maroc,Startups et plateformes,Multinationale
+Glovo Maroc,Startups et plateformes,Multinationale
+YoLa Fresh,Startups et plateformes,Privé
+Avito,Startups et plateformes,Multinationale
+Mubawab,Startups et plateformes,Privé
+Sarouty,Startups et plateformes,Privé
+Wandaloo,Startups et plateformes,Privé
+Moteur.ma,Startups et plateformes,Privé
+MarocAnnonces,Startups et plateformes,Privé
+Hmizate,Startups et plateformes,Privé

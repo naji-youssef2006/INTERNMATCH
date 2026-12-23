@@ -1,0 +1,16 @@
+﻿{% extends "base.html" %}
+{% from 'macros.html' import status_badge, empty %}
+{% block content %}
+<h1>Mes candidatures</h1>
+{% if error %}<div class="flash err" role="alert">{{ error }}</div>{% endif %}
+{% if apps %}
+<table>
+  <thead><tr><th>Offre</th><th>Date</th><th>Statut</th><th></th></tr></thead>
+  <tbody>{% for a in apps %}
+  <tr><td>{{ a.pfe_offers.title if a.pfe_offers else a.offer_id }}<br><small class="muted">{{ a.pfe_offers.city if a.pfe_offers else '' }}</small></td>
+      <td>{{ (a.created_at or '')[:10] }}</td><td>{{ status_badge(a.status) }}</td>
+      <td><a href="/student/applications/{{ a.id }}">Voir le score</a></td></tr>
+  {% endfor %}</tbody>
+</table>
+{% elif not error %}{{ empty("Vous n'avez pas encore postulé.", "/student/recommendations", "Voir les recommandations") }}{% endif %}
+{% endblock %}

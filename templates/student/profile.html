@@ -1,0 +1,104 @@
+﻿{% extends "base.html" %}
+{% from 'macros.html' import evidence, empty %}
+{% block content %}
+<h1>Mon profil</h1>
+{% if error %}<div class="flash err" role="alert">{{ error }}</div>{% endif %}
+
+<article>
+  <header><strong>1. Informations</strong></header>
+  <form method="post" action="/student/profile/info">
+    <div class="grid">
+      <label>Nom complet<input name="full_name" required value="{{ prof.full_name or '' }}"></label>
+      <label>Téléphone<input name="phone" placeholder="+212…" value="{{ prof.phone or '' }}"></label>
+      <label>Ville<input name="city" value="{{ prof.city or '' }}"></label>
+    </div>
+    <div class="grid">
+      <label>Niveau d'études
+        <select name="study_level"><option value="">—</option>
+          {% for l in levels %}<option {% if sp.study_level == l %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+      <label>Filière<input name="field" value="{{ sp.field or '' }}"></label>
+      <label>Année de diplôme<input type="number" name="graduation_year" min="2000" max="2100" value="{{ sp.graduation_year or '' }}"></label>
+    </div>
+    <div class="grid">
+      <label>Établissement<input name="institution_free_text" value="{{ sp.institution_free_text or '' }}"></label>
+      <label>Compte GitHub<input name="github_username" value="{{ sp.github_username or '' }}"></label>
+    </div>
+    <button>Enregistrer</button>
+  </form>
+</article>
+
+<article>
+  <header><strong>2. Certifications</strong></header>
+  {% for c in certs %}
+  <div class="row">
+    <span>{{ c.certification_catalog.name if c.certification_catalog else c.raw_name }}</span>
+    {{ evidence({'declared':'declared','link_provided':'link','auto_verified':'proven','failed':'failed'}.get(c.verification_status,'declared')) }}
+    {% if c.review_status == 'pending_review' %}<span class="badge b-warn">en attente de validation{% if c.proposed_category_id %} · {{ c.proposed_category_id }}{% endif %}</span>{% endif %}
+    <form method="post" action="/student/profile/certifications/{{ c.id }}/delete" style="margin-left:auto"><button class="secondary outline">Supprimer</button></form>
+  </div>
+  {% else %}{{ empty("Aucune certification. Ajoutez-en pour améliorer votre score.") }}{% endfor %}
+  <details><summary>+ Ajouter une certification</summary>
+    <form method="post" action="/student/profile/certifications">
+      <div class="grid">
+        <input name="raw_name" placeholder="Nom (ex. AWS Cloud Practitioner)" required>
+        <input name="raw_issuer" placeholder="Émetteur">
+      </div>
+      <div class="grid">
+        <label>Obtenue le<input type="date" name="obtained_at"></label>
+        <label>Expire le<input type="date" name="expires_at"></label>
+        <label>Lien du badge<input type="url" name="verification_url" placeholder="https://…"></label>
+      </div>
+      <button>Ajouter</button>
+    </form>
+  </details>
+</article>
+
+<article>
+  <header><strong>3. Projets</strong></header>
+  {% for p in projects %}
+  <div class="row">
+    <strong>{{ p.name }}</strong><span class="muted">{{ p.kind or '' }}</span>
+    {% if p.repo_status == 'ok' %}<span class="badge b-ok">✓ dépôt vérifié</span>{% elif p.source_url %}<span class="badge b-link">lien fourni</span>{% else %}<span class="badge b-decl">déclaré</span>{% endif %}
+    <form method="post" action="/student/profile/projects/{{ p.id }}/delete" style="margin-left:auto"><button class="secondary outline">Supprimer</button></form>
+  </div>
+  {% if p.declared_skills %}<small class="muted">Outils : {{ p.declared_skills|join(', ') }}</small>{% endif %}
+  {% else %}{{ empty("Aucun projet. Les projets pèsent beaucoup dans le score d'un PFE.") }}{% endfor %}
+  <details><summary>+ Ajouter un projet</summary>
+    <form method="post" action="/student/profile/projects">
+      <div class="grid"><input name="name" placeholder="Nom du projet" required>
+        <select name="kind"><option value="">Type de projet</option>{% for k in kinds %}<option>{{ k }}</option>{% endfor %}</select></div>
+      <input type="url" name="source_url" placeholder="Lien GitHub / GitLab / démo">
+      <textarea name="description" placeholder="Description courte"></textarea>
+      <input name="skills_text" placeholder="Outils utilisés, séparés par des virgules (ex. Python, Docker)">
+      <div class="grid"><input name="role_text" placeholder="Votre rôle (si projet d'équipe)">
+        <label><input type="checkbox" name="is_team_project"> Projet d'équipe</label></div>
+      {% if tasks %}<fieldset><legend>Tâches réalisées</legend>
+        {% for t in tasks %}<label><input type="checkbox" name="tasks" value="{{ t.task_id }}"> {{ t.label_fr }}</label>{% endfor %}</fieldset>{% endif %}
+      <button>Ajouter</button>
+    </form>
+  </details>
+</article>
+
+<article>
+  <header><strong>4. Expériences</strong></header>
+  {% for e in experiences %}
+  <div class="row"><strong>{{ e.position or 'Poste' }}</strong> · {{ e.company_name }}
+    <span class="muted">{{ e.start_date or '' }} → {{ e.end_date or 'en cours' }}</span> <span class="badge b-decl">déclaré</span>
+    <form method="post" action="/student/profile/experiences/{{ e.id }}/delete" style="margin-left:auto"><button class="secondary outline">Supprimer</button></form></div>
+  {% else %}{{ empty("Aucune expérience. Stages et projets académiques comptent aussi.") }}{% endfor %}
+  <details><summary>+ Ajouter une expérience</summary>
+    <form method="post" action="/student/profile/experiences">
+      <div class="grid"><input name="company_name" placeholder="Entreprise" required><input name="position" placeholder="Poste"></div>
+      <div class="grid">
+        <select name="position_type"><option value="">Type de poste</option>{% for t in types %}<option>{{ t }}</option>{% endfor %}</select>
+        <input name="sector" placeholder="Secteur">
+        <label>Début<input type="date" name="start_date" required></label>
+        <label>Fin<input type="date" name="end_date"></label>
+      </div>
+      {% if missions %}<fieldset><legend>Missions principales</legend>
+        {% for m in missions %}<label><input type="checkbox" name="missions" value="{{ m.mission_id }}"> {{ m.label_fr }}</label>{% endfor %}</fieldset>{% endif %}
+      <button>Ajouter</button>
+    </form>
+  </details>
+</article>
+{% endblock %}

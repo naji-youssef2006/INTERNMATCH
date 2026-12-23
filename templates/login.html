@@ -1,0 +1,11 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h1>Connexion</h1>
+{% if error %}<div class="flash err" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="/login">
+  <input type="hidden" name="next" value="{{ next or '' }}">
+  <input type="email" name="email" placeholder="Email" required autocomplete="username">
+  <input type="password" name="password" placeholder="Mot de passe" required autocomplete="current-password">
+  <button type="submit">Se connecter</button>
+</form>
+{% endblock %}

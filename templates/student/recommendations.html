@@ -1,0 +1,23 @@
+﻿{% extends "base.html" %}
+{% from 'macros.html' import scorebar, skills, empty %}
+{% block content %}
+<h1>Offres recommandées</h1>
+<p class="muted">Classées par compatibilité avec votre profil. Aucune offre n'est écartée : le score aide à prioriser.</p>
+{% if error %}<div class="flash err" role="alert">{{ error }}</div>{% endif %}
+{% if items %}
+<div class="cards">
+  {% for it in items %}
+  <article>
+    <header><strong>{{ it.offer.title }}</strong><br><small class="muted">{{ it.offer.city or '' }}</small></header>
+    <p><strong>{{ compatibility(it.result.total) }} %</strong> de compatibilité</p>
+    {{ scorebar(it.result.total, False) }}
+    {{ skills(it.skills) }}
+    <footer class="row">
+      <a role="button" class="outline" href="/offres/{{ it.offer.id }}">Détail et simulation</a>
+      {% if it.applied %}<span class="badge b-ok">Candidature envoyée</span>{% endif %}
+    </footer>
+  </article>
+  {% endfor %}
+</div>
+{% elif not error %}{{ empty("Aucune offre à recommander pour le moment.", "/student/profile", "Compléter mon profil") }}{% endif %}
+{% endblock %}

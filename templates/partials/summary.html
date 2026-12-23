@@ -1,0 +1,3 @@
+﻿<p><em>{{ summary.output.summary }}</em></p>
+{% if summary.output.keywords %}<p>{% for k in summary.output.keywords %}<span class="badge b-decl">{{ k }}</span> {% endfor %}</p>{% endif %}
+<small class="muted">{% if summary.source == "local" %}Résumé automatique simple{% if summary.reason %} ({{ summary.reason }}){% endif %}.{% else %}Résumé généré par l'IA, à titre indicatif.{% endif %}</small>

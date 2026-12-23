@@ -1,0 +1,21 @@
+﻿{% extends "base.html" %}
+{% from 'macros.html' import scorebar, status_badge, empty %}
+{% block content %}
+<p><a href="/company/offers">← Mes offres</a></p>
+<h1>Candidats : {{ offer.title }}</h1>
+<p class="muted">Classement par score. Personne n'est écarté automatiquement : seule une décision humaine change le statut.</p>
+<p><a href="?anon={{ 0 if anon else 1 }}">{{ "Afficher les noms" if anon else "Mode classement anonymisé" }}</a></p>
+{% if error %}<div class="flash err" role="alert">{{ error }}</div>{% endif %}
+{% if ranked %}
+<table>
+  <thead><tr><th>#</th><th>Candidat</th><th>Compatibilité</th><th>Preuve</th><th>Statut</th><th></th></tr></thead>
+  <tbody>{% for r in ranked %}
+  <tr><td>{{ r.rank }}</td>
+      <td>{{ ("Candidat " ~ r.rank) if anon else names.get(r.app.student_id, 'Candidat') }}</td>
+      <td style="min-width:9rem"><strong>{{ display_score(r.result.total) }}</strong>{{ scorebar(r.result.total, False) }}</td>
+      <td>{{ "%.0f"|format(r.result.trust_score) }} %</td><td>{{ status_badge(r.app.status) }}</td>
+      <td><a href="/company/offers/{{ offer.id }}/candidates/{{ r.app.id }}{{ '?anon=1' if anon else '' }}">Détail</a></td></tr>
+  {% endfor %}</tbody>
+</table>
+{% elif not error %}{{ empty("Aucune candidature pour cette offre.") }}{% endif %}
+{% endblock %}

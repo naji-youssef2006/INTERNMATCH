@@ -1,0 +1,16 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# deps / build
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# generated
+/reports
+/supabase/bundle.sql
+/supabase/.temp

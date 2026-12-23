@@ -1,0 +1,52 @@
+﻿{% macro scorebar(pct, label=True) %}
+{% set p = [[pct|float, 0]|max, 100]|min %}
+<div class="bar {{ 'low' if p < 40 else ('mid' if p < 70 else '') }}" role="progressbar" aria-valuenow="{{ p|round|int }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ p }}%"></span></div>
+{% if label %}<small class="muted">{{ p|round|int }} %</small>{% endif %}
+{% endmacro %}
+
+{% macro evidence(level, verified=False) %}
+{% if level == 'proven' or verified %}<span class="badge b-ok">✓ vérifié</span>
+{% elif level == 'link' %}<span class="badge b-link">lien fourni</span>
+{% elif level == 'failed' %}<span class="badge b-bad">vérification échouée</span>
+{% elif level == 'declared' %}<span class="badge b-decl">déclaré</span>
+{% else %}<span class="badge b-decl">absent</span>{% endif %}
+{% endmacro %}
+
+{% macro empty(text, href=None, cta=None) %}
+<div class="empty"><p>{{ text }}</p>{% if href %}<a role="button" href="{{ href }}">{{ cta }}</a>{% endif %}</div>
+{% endmacro %}
+
+{% macro status_badge(s) %}
+<span class="badge {{ {'submitted':'b-decl','shortlisted':'b-link','interview':'b-warn','accepted':'b-ok','rejected':'b-bad'}.get(s,'b-decl') }}">{{ STATUS_FR.get(s, s) }}</span>
+{% endmacro %}
+
+{% macro skills(st) %}
+<ul class="skills">
+  {% for s in st.acquired %}<li class="ok-t">✓ {{ s }}</li>{% endfor %}
+  {% for s in st.missing %}<li class="ko-t">✗ {{ s }}</li>{% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro breakdown(result) %}
+<div style="overflow-x:auto"><table>
+  <thead><tr><th>Catégorie</th><th>Points</th><th>Preuve</th><th>Explication</th></tr></thead>
+  <tbody>
+  {% for b in result.breakdown %}
+  <tr><td>{{ {'projects':'Projets','certifications':'Certifications','experiences':'Expériences'}[b.category] }}</td>
+      <td>{{ "%.1f"|format(b.points_obtained) }} / {{ "%.1f"|format(b.points_possible) }}</td>
+      <td>{{ evidence(b.evidence, b.verified) }}</td><td>{{ b.reason }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endmacro %}
+
+{% macro score_head(result) %}
+<div class="grid">
+  <div><strong>Compatibilité : {{ compatibility(result.total) }} %</strong>{{ scorebar(result.total, False) }}</div>
+  <div><small>Projets</small>{{ scorebar(result.s_projects * 100) }}</div>
+  <div><small>Certifications</small>{{ scorebar(result.s_certifications * 100) }}</div>
+  <div><small>Expériences</small>{{ scorebar(result.s_experiences * 100) }}</div>
+</div>
+<p class="muted">Indice de preuve : {{ "%.0f"|format(result.trust_score) }} % des points viennent d'éléments vérifiés.</p>
+{% endmacro %}
+

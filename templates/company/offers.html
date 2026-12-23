@@ -1,0 +1,18 @@
+﻿{% extends "base.html" %}
+{% from 'macros.html' import empty %}
+{% block content %}
+<h1>Mes offres</h1>
+{% if error %}<div class="flash err" role="alert">{{ error }}</div>{% endif %}
+{% if offers %}
+<div class="cards">
+  {% for o in offers %}
+  <article>
+    <header><strong>{{ o.title }}</strong><br><small class="muted">{{ o.city or '' }}</small></header>
+    <p><span class="badge {{ 'b-ok' if o.status == 'published' else 'b-decl' }}">{{ {'published':'publiée','draft':'brouillon','closed':'clôturée'}.get(o.status, o.status) }}</span>
+       · {{ counts.get(o.id, 0) }} candidature(s)</p>
+    <footer><a role="button" href="/company/offers/{{ o.id }}/candidates">Classement des candidats</a></footer>
+  </article>
+  {% endfor %}
+</div>
+{% elif not error %}{{ empty("Votre entreprise n'a pas encore d'offre, ou votre compte n'est rattaché à aucune entreprise.") }}{% endif %}
+{% endblock %}

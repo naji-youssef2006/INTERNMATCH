@@ -1,0 +1,19 @@
+﻿{% extends "base.html" %}
+{% from 'macros.html' import score_head, breakdown, skills, status_badge %}
+{% block content %}
+<p><a href="/student/applications">← Mes candidatures</a></p>
+{% if error %}<div class="flash err" role="alert">{{ error }}</div>{% else %}
+<h1>{{ offer.title }}</h1>
+<p>Statut : {{ status_badge(app.status) }} · envoyée le {{ (app.created_at or '')[:10] }}</p>
+<p class="muted">La décision est toujours prise par une personne de l'entreprise. Ce score ne rejette personne.</p>
+{% if decisions %}<ul>{% for d in decisions %}<li>{{ STATUS_FR.get(d.decision, d.decision) }}{% if d.reason %} : {{ d.reason }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+{{ score_head(result) }}
+<h3>Compétences de l'offre</h3>
+{% if status.acquired or status.missing %}{{ skills(status) }}{% endif %}
+<details open><summary>Explication du score</summary>{{ breakdown(result) }}</details>
+<h3>Pistes de progression</h3>
+<div hx-get="/offres/{{ offer.id }}/advice" hx-trigger="load"><small class="muted" aria-busy="true">Le coach prépare ses conseils…</small></div>
+<h2>Et si… ? (simulation)</h2>
+{% include "partials/whatif_form.html" %}
+{% endif %}
+{% endblock %}

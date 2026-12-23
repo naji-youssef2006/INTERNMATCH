@@ -1,0 +1,23 @@
+﻿<form hx-post="/offres/{{ offer.id }}/whatif" hx-target="#whatif" hx-swap="innerHTML">
+  {% if rules.projects.required_tools or rules.projects.desired_tools %}
+  <fieldset><legend>Outils que vous pourriez acquérir</legend>
+    {% for r in rules.projects.required_tools + rules.projects.desired_tools %}
+    <label><input type="checkbox" name="skills" value="{{ r.id }}"> {{ rules.labels.get(r.id, r.id) }}</label>
+    {% endfor %}
+  </fieldset>{% endif %}
+  {% if rules.projects.tasks %}
+  <fieldset><legend>Tâches que vous pourriez réaliser</legend>
+    {% for r in rules.projects.tasks %}
+    <label><input type="checkbox" name="tasks" value="{{ r.id }}"> {{ rules.labels.get(r.id, r.id) }}</label>
+    {% endfor %}
+  </fieldset>{% endif %}
+  <div class="grid">
+    <select name="cert_category" aria-label="Certification supplémentaire">
+      <option value="">Aucune certification supplémentaire</option>
+      {% for c in rules.certifications.categories %}<option value="{{ c }}">Certification : {{ c }}</option>{% endfor %}
+    </select>
+    <input type="number" name="extra_months" min="0" max="120" value="0" aria-label="Mois d'expérience supplémentaires">
+    <button type="submit">Simuler</button>
+  </div>
+</form>
+<div id="whatif"></div>

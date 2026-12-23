@@ -1,0 +1,69 @@
+skill_label,signal_type,pattern,strength
+Python,language,Python,1.0
+Python,file,requirements.txt,1.0
+Python,file,pyproject.toml,1.0
+SQL,file,*.sql,1.0
+SQL,dependency,sqlalchemy,1.0
+SQL,dependency,psycopg2,1.0
+SQL,dependency,psycopg2-binary,1.0
+PostgreSQL,dependency,psycopg2,1.0
+PostgreSQL,dependency,pg,1.0
+MySQL,dependency,mysql-connector-python,1.0
+MySQL,dependency,mysql2,1.0
+MongoDB,dependency,pymongo,1.0
+MongoDB,dependency,mongoose,1.0
+Docker,file,Dockerfile,1.0
+Docker,file,docker-compose.yml,1.0
+Docker,file,docker-compose.yaml,1.0
+Apache Airflow,dependency,apache-airflow,1.0
+Apache Airflow,folder,dags/,1.0
+Apache Spark,dependency,pyspark,1.0
+Apache Kafka,dependency,kafka-python,1.0
+Apache Kafka,dependency,confluent-kafka,1.0
+dbt,dependency,dbt-core,1.0
+dbt,file,dbt_project.yml,1.0
+pandas,dependency,pandas,1.0
+NumPy,dependency,numpy,1.0
+scikit-learn,dependency,scikit-learn,1.0
+TensorFlow,dependency,tensorflow,1.0
+PyTorch,dependency,torch,1.0
+Jupyter,file,*.ipynb,1.0
+Jupyter,folder,notebooks/,1.0
+Power BI,file,*.pbix,1.0
+Git,file,.gitignore,1.0
+CI/CD,folder,.github/workflows/,1.0
+CI/CD,file,.gitlab-ci.yml,1.0
+GitHub Actions,folder,.github/workflows/,1.0
+JavaScript,language,JavaScript,1.0
+TypeScript,language,TypeScript,1.0
+TypeScript,file,tsconfig.json,1.0
+Node.js,file,package.json,1.0
+React,dependency,react,1.0
+Next.js,dependency,next,1.0
+Angular,dependency,@angular/core,1.0
+Vue.js,dependency,vue,1.0
+Express,dependency,express,1.0
+Java,language,Java,1.0
+Java,file,pom.xml,1.0
+Java,file,build.gradle,1.0
+Spring Boot,dependency,spring-boot-starter,1.0
+Kotlin,language,Kotlin,1.0
+C#,language,C#,1.0
+.NET,file,*.csproj,1.0
+PHP,language,PHP,1.0
+Laravel,dependency,laravel/framework,1.0
+Django,dependency,django,1.0
+Flask,dependency,flask,1.0
+FastAPI,dependency,fastapi,1.0
+Go,language,Go,1.0
+C++,language,C++,1.0
+Kubernetes,folder,k8s/,1.0
+Kubernetes,file,Chart.yaml,1.0
+Terraform,language,HCL,1.0
+Terraform,file,*.tf,1.0
+Ansible,file,ansible.cfg,1.0
+Flutter,file,pubspec.yaml,1.0
+Dart,language,Dart,1.0
+Automated testing,folder,tests/,0.5
+pytest,dependency,pytest,1.0
+Jest,dependency,jest,1.0

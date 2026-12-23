@@ -1,0 +1,8 @@
+﻿{% if error %}<div class="flash err" role="alert">Conseils indisponibles : {{ error }}</div>
+{% elif advice %}
+<ul>{% for t in advice.output.tips %}<li>{{ t }}</li>{% endfor %}</ul>
+<small class="muted">
+  {% if advice.source == "local" %}Conseils générés localement ({{ advice.reason }}).
+  {% else %}Conseils reformulés par l'IA ({{ advice.provider or "cache" }}). Le score reste calculé sans IA.{% endif %}
+</small>
+{% endif %}

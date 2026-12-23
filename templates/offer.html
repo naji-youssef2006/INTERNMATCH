@@ -1,0 +1,33 @@
+﻿{% extends "base.html" %}
+{% from 'macros.html' import score_head, breakdown, skills %}
+{% block content %}
+{% if not offer %}<div class="flash err" role="alert">{{ error }}</div>{% else %}
+<h1>{{ offer.title }}</h1>
+<p class="muted">{{ offer.city or "Ville non précisée" }}{% if offer.duration_months %} · {{ offer.duration_months }} mois{% endif %}{% if offer.positions %} · {{ offer.positions }} poste(s){% endif %}</p>
+<div hx-get="/offres/{{ offer.id }}/summary" hx-trigger="load" hx-swap="innerHTML"><small class="muted" aria-busy="true">Résumé en cours…</small></div>
+<details open><summary>Description</summary><p style="white-space:pre-line">{{ offer.description or "Pas de description." }}</p></details>
+
+{% if not user %}
+<p><a role="button" href="/login?next=/offres/{{ offer.id }}">Connectez-vous</a> pour voir votre compatibilité avec cette offre.</p>
+{% elif user.role != 'student' %}
+<p class="muted">Le score de compatibilité est réservé aux comptes étudiants.</p>
+{% elif error %}<div class="flash err" role="alert">{{ error }}</div>
+{% elif result %}
+<hr>
+<h2>Votre compatibilité</h2>
+{{ score_head(result) }}
+<h3>Compétences de l'offre</h3>
+{% if status.acquired or status.missing %}{{ skills(status) }}{% else %}<p class="muted">Cette offre ne liste pas d'outils ou de tâches précis.</p>{% endif %}
+<details><summary>Détail du score, critère par critère</summary>{{ breakdown(result) }}</details>
+
+<h3>Pistes de progression</h3>
+<div hx-get="/offres/{{ offer.id }}/advice" hx-trigger="load" hx-swap="innerHTML"><small class="muted" aria-busy="true">Le coach prépare ses conseils…</small></div>
+
+{% if applied %}<p><span class="badge b-ok">Candidature envoyée</span> <a href="/student/applications">Voir mes candidatures</a></p>
+{% else %}<form method="post" action="/offres/{{ offer.id }}/apply"><button>Postuler à cette offre</button></form>{% endif %}
+
+<h2>Et si… ? (simulation)</h2>
+{% include "partials/whatif_form.html" %}
+{% endif %}
+{% endif %}
+{% endblock %}

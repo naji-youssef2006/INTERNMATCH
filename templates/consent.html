@@ -1,0 +1,10 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h1>Consentement</h1>
+<p>Pour utiliser PFE-MATCH, vous acceptez que vos données de profil soient traitées pour le rapprochement avec des offres de PFE (loi 09-08). Vous pouvez supprimer vos données à tout moment.</p>
+<form method="post" action="/consent">
+  <input type="hidden" name="next" value="{{ next }}">
+  <label><input type="checkbox" name="accept" value="yes" required> J'accepte le traitement de mes données pour le rapprochement avec des offres.</label>
+  <button type="submit">Continuer</button>
+</form>
+{% endblock %}

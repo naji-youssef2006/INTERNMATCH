@@ -1,0 +1,10 @@
+﻿{% from 'macros.html' import scorebar %}
+{% if error %}<div class="flash err" role="alert">Simulation impossible : {{ error }}</div>
+{% elif sim %}
+<article>
+  <p>Score actuel : <strong>{{ display_score(sim.before.total) }}</strong> → avec ces ajouts : <strong>{{ display_score(sim.after.total) }}</strong>
+  (<strong>{{ "%+.1f"|format(sim.delta) }}</strong> points).</p>
+  {{ scorebar(sim.after.total) }}
+  <small class="muted">Simulation uniquement : rien n'est enregistré.</small>
+</article>
+{% endif %}
