@@ -1,5 +1,31 @@
-﻿/* Styles minimaux pour les templates InternMatch */
+﻿/* Styles pour les vues et badges InternMatch */
+:root {
+  --match-bg: #0f172a;
+  --match-surface: #1e293b;
+  --match-accent: #38bdf8;
+  --match-text: #f8fafc;
+}
+
+.match-card {
+  background: var(--match-surface);
+  color: var(--match-text);
+  border-radius: 10px;
+  padding: 16px;
+}
+
 .match-badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
   font-weight: 600;
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--match-accent);
+}
+
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
 }
